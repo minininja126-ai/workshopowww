@@ -356,7 +356,7 @@ Global.XK0[16] = Workshop Setting Integer(Custom String("Kinesis Tracking"), Cus
 Global.XK0[17] = Workshop Setting Integer(Custom String("Kinesis Tracking"), Custom String("Crouch-weave no Hibrido (0=Off  1=Leve  2=GM)"), 0, 0, 2, 9);
 Global.XK0[18] = Workshop Setting Toggle(Custom String("Kinesis Tracking"), Custom String("Finta de animacao (A-D-A curto)"), True, 10);
 Global.XK0[19] = Workshop Setting Toggle(Custom String("Kinesis Tracking"), Custom String("Log no Inspector (debug)"), False, 11);
-Global.XK0[26] = Workshop Setting Toggle(Custom String("Kinesis Tracking"), Custom String("Repor municao (infinita nativa OFF)"), False, 12);
+Global.XK0[26] = Workshop Setting Toggle(Custom String("Kinesis Tracking"), Custom String("Municao infinita Kinesis (nativa OFF)"), True, 12);
 If(Global.XK0[19] == True);
 Enable Inspector Recording;
 End;
@@ -3536,6 +3536,7 @@ Call Subroutine(XK90);
 Abort If(Event Player.XK36 != Null);
 While(True);
 While(Is Reloading(Event Player) || Is Button Held(Event Player, Button(Primary Fire)) == False || Is Alive(Players In Slot(0, Team 2)) == False || Player Variable(Players In Slot(0, Team 2), XK24) == True || Event Player.XK28 == True);
+Call Subroutine(RefillClip);
 Wait(0.100, Abort When False);
 End;
 Call Subroutine(StartSample);
@@ -3589,9 +3590,6 @@ End;
 Event Player.XK18 = Event Player.XK19;
 End;
 End;
-If(Global.XK0[26] && Is Firing Primary(Event Player));
-Call Subroutine(RefillClip);
-End;
 Else If(Event Player.XK17 == 0);
 Event Player.XK6[13] += 1;
 Else;
@@ -3600,6 +3598,7 @@ If(Is Firing Primary(Event Player));
 Event Player.XK6[12] += 1;
 End;
 End;
+Call Subroutine(RefillClip);
 If(Global.XK0[19]);
 Event Player.XK49 = Ammo(Event Player, 0);
 End;
@@ -3619,8 +3618,8 @@ If(Event Player.XK107[0] >= 0);
 Event Player.XK108[Event Player.XK107[0] + 3] += 1;
 End;
 If(Global.XK0[19]);
-Log To Inspector(Custom String("K82C tempo {0}s | queda ammo ok {1} excl {2}", Total Time Elapsed - Event Player.XK6[14], Event Player.XK6[15], Event Player.XK6[16]));
-Log To Inspector(Custom String("K82C M{0} | {1} | {2}", Global.XK0[8], Custom String("ok {0} rec {1} solto {2}", Event Player.XK6[0], Event Player.XK6[7], Event Player.XK6[8]), Custom String("pausa {0} disparo excl {1} bloco {2}", Event Player.XK6[13], Event Player.XK6[12], Event Player.XK7)));
+Log To Inspector(Custom String("K82D tempo {0}s | queda ammo ok {1} excl {2}", Total Time Elapsed - Event Player.XK6[14], Event Player.XK6[15], Event Player.XK6[16]));
+Log To Inspector(Custom String("K82D M{0} | {1} | {2}", Global.XK0[8], Custom String("ok {0} rec {1} solto {2}", Event Player.XK6[0], Event Player.XK6[7], Event Player.XK6[8]), Custom String("pausa {0} disparo excl {1} bloco {2}", Event Player.XK6[13], Event Player.XK6[12], Event Player.XK7)));
 End;
 If(Hero Of(Event Player) != Event Player.XK15[0]);
 Small Message(Event Player, Custom String("Amostra descartada: seu heroi mudou."));
@@ -3798,7 +3797,7 @@ Is Alive(Event Player) == True;
 actions
 {
 Event Player.XK28 = True;
-Create HUD Text(Event Player, Custom String("Kinesis 8.2C | {0} vs {1} | {2}", Hero Of(Event Player), Hero Of(Players In Slot(0, Team 2)), Custom String("Atual V:{0}% I:{1}% ({2}ms)", Round To Integer(Min(100, 74 + 26 * Event Player.XK4[1] / 0.45), To Nearest), Round To Integer(Event Player.XK4[2] * 100, To Nearest), Event Player.KinesisTelemetry[18] * 64)), Custom String("Provas 1a:{0} Ult:{1} | {2}", Event Player.KinesisTelemetry[10] >= 0 ? Custom String("{0}%", Event Player.KinesisTelemetry[10]) : Custom String("--"), Event Player.XK111[3] >= 0 ? Custom String("{0}%", Event Player.XK111[3]) : Custom String("--"), Custom String("Ganhos:{0} | {1} | {2}", Event Player.KinesisTelemetry[11], Event Player.KinesisSmooth[7], Event Player.KinesisSmooth[17])), Custom String("Vir. apos curto {0} | longo {1} | {2}", Event Player.KinesisTelemetry[12], Event Player.KinesisTelemetry[13], Event Player.KinesisTelemetry[14]), Top, 3, Color(Aqua), Color(White), Color(Yellow), Visible To and String, Default Visibility);
+Create HUD Text(Event Player, Custom String("Kinesis 8.2D | {0} vs {1} | {2}", Hero Of(Event Player), Hero Of(Players In Slot(0, Team 2)), Custom String("Atual V:{0}% I:{1}% ({2}ms)", Round To Integer(Min(100, 74 + 26 * Event Player.XK4[1] / 0.45), To Nearest), Round To Integer(Event Player.XK4[2] * 100, To Nearest), Event Player.KinesisTelemetry[18] * 64)), Custom String("Provas 1a:{0} Ult:{1} | {2}", Event Player.KinesisTelemetry[10] >= 0 ? Custom String("{0}%", Event Player.KinesisTelemetry[10]) : Custom String("--"), Event Player.XK111[3] >= 0 ? Custom String("{0}%", Event Player.XK111[3]) : Custom String("--"), Custom String("Ganhos:{0} | {1} | {2}", Event Player.KinesisTelemetry[11], Event Player.KinesisSmooth[7], Event Player.KinesisSmooth[17])), Custom String("Vir. apos curto {0} | longo {1} | {2}", Event Player.KinesisTelemetry[12], Event Player.KinesisTelemetry[13], Event Player.KinesisTelemetry[14]), Top, 3, Color(Aqua), Color(White), Color(Yellow), Visible To and String, Default Visibility);
 Event Player.KinesisTelemetry[15] = Last Text ID;
 Wait Until(Is Button Held(Event Player, Button(Interact)) == False || Event Player.XK3 == False || Global.WarmupMode == False || Is Alive(Event Player) == False, 30);
 Destroy HUD Text(Event Player.KinesisTelemetry[15]);
@@ -3867,6 +3866,7 @@ Event Player.XK44 = Array(-1, 0, 0, 1, 0, 0, 0, 0);
 While(True);
 Event Player.XK79 = Ammo(Event Player, 0);
 While(Is Button Held(Event Player, Event Player.XK36) == False || Event Player.XK28 == True);
+Call Subroutine(RefillClip);
 Event Player.XK79 = Ammo(Event Player, 0);
 Wait(0.032, Abort When False);
 End;
@@ -4070,7 +4070,7 @@ Ongoing - Global;
 }
 actions
 {
-Create HUD Text(Filtered Array(All Players(Team 1), Current Array Element == Host Player && Host Player.XK3 == True), Null, Null, Custom String("{0} | {1}", Host Player.XK53, Custom String("Maior media: {0}", Host Player.XK54)), Right, 0.025, Color(White), Color(White), Color(White), Visible To String and Color, Default Visibility);
+Create HUD Text(Filtered Array(All Players(Team 1), Current Array Element == Host Player && Host Player.XK3 == True), Null, Null, Custom String("{0} | {1} | {2}", Host Player.XK36 == Null ? Custom String("Tracking {0}s", Round To Integer(Host Player.XK6[0] * 0.640, Down) / 10) : (Host Player.XK36 == Button(Primary Fire) ? Custom String("Clique prim.") : Custom String("Clique sec.")), Host Player.XK53, Custom String("Maior media: {0}", Host Player.XK54)), Right, 0.025, Color(White), Color(White), Color(White), Visible To String and Color, Default Visibility);
 Create HUD Text(Filtered Array(All Players(Team 1), Current Array Element == Host Player && Host Player.XK3 == True), Null, Null, Custom String("Ajuste geral: {0}", Host Player.XK55[0]), Right, 0.050, Color(White), Color(White), Host Player.XK63[0], Visible To String and Color, Default Visibility);
 Create HUD Text(Filtered Array(All Players(Team 1), Current Array Element == Host Player && Host Player.XK3 == True), Null, Null, Custom String("Geral ant.: {0}", Host Player.XK55[1]), Right, 0.075, Color(White), Color(White), Host Player.XK63[1], Visible To String and Color, Default Visibility);
 Create HUD Text(Filtered Array(All Players(Team 1), Current Array Element == Host Player && Host Player.XK3 == True), Null, Null, Host Player.XK111[0] == 1 ? Custom String("Prova no nivel inicial | ordem sorteada") : (Global.XK0[14] ? Custom String("Treino sem ajuste") : (Host Player.KinesisFocusCtrl[0] == 1 ? Custom String("Treino focado | verificacao em seguida") : (Host Player.KinesisFocusCtrl[0] == 2 ? Custom String("Reteste sem apoio | mistura normal") : (Host Player.XK111[9] != Null ? Custom String("Treino | {0}", Host Player.XK111[9]) : Custom String("Treino habitual"))))), Right, 0.090, Color(White), Color(White), Color(White), Visible To String and Color, Default Visibility);
@@ -4270,9 +4270,9 @@ Call Subroutine(ResetCoach);
 Event Player.XK3 = True;
 Event Player.XK5 = Array(Custom String("Hibrido: Suave + Reativo"), Custom String("Suavidade / Pursuit"), Custom String("Aereo"), Custom String("Esquiva"), Custom String("Retomada"));
 If(Event Player.XK36 != Null);
-Small Message(Event Player, Custom String("Kinesis 8.2C: {0} | Clique: acertos | Agachar+F resumo.", Event Player.XK5[Global.XK0[8] - 1]));
+Small Message(Event Player, Custom String("Kinesis 8.2D: {0} | Clique: acertos | Agachar+F resumo.", Event Player.XK5[Global.XK0[8] - 1]));
 Else;
-Small Message(Event Player, Custom String("Kinesis 8.2C: {0} | F troca bot | Agachar+F resumo.", Event Player.XK5[Global.XK0[8] - 1]));
+Small Message(Event Player, Custom String("Kinesis 8.2D: {0} | F troca bot | Agachar+F resumo.", Event Player.XK5[Global.XK0[8] - 1]));
 End;
 }
 }
@@ -4856,9 +4856,7 @@ End;
 If(Is Button Held(Event Player, Event Player.XK36) == False);
 Event Player.XK33[12] = 0;
 End;
-If(Global.XK0[26] && (Event Player.XK33[0] > Event Player.XK81[5] || (Event Player.XK38 == Hero(Sojourn) && Event Player.XK49 == False && Is Firing Primary(Event Player))));
 Call Subroutine(RefillClip);
-End;
 Event Player.XK33[2] = Ammo(Event Player, 0);
 }
 }
@@ -4883,7 +4881,7 @@ Event Player.XK50[6] = -1;
 End;
 End;
 If(Global.XK0[19]);
-Log To Inspector(Custom String("K82C clique | detector {0} | tiros {1} | acertos {2}", Event Player.XK37, Event Player.XK33[0], Event Player.XK33[1]));
+Log To Inspector(Custom String("K82D clique | detector {0} | tiros {1} | acertos {2}", Event Player.XK37, Event Player.XK33[0], Event Player.XK33[1]));
 End;
 If(Event Player.XK33[3] != Event Player.XK26 || Hero Of(Event Player.XK8) != Event Player.XK15[1] || Hero Of(Event Player) != Event Player.XK15[0]);
 Small Message(Event Player, Custom String("Bot trocado: nova amostra no mesmo nivel."));
@@ -4891,7 +4889,7 @@ Else If(Event Player.XK33[1] > Event Player.XK33[0]);
 Small Message(Event Player, Custom String("Clique: contagem inconsistente {0} acertos em {1} tiros; sem ajuste.", Event Player.XK33[1], Event Player.XK33[0]));
 Else If(Event Player.XK33[0] < 12);
 If(Event Player.XK33[0] == 0 && (Event Player.XK37 == 0 || Event Player.XK37 == 3));
-Small Message(Event Player, Custom String("Confira o ataque. Infinita nativa OFF | Repor municao ON."));
+Small Message(Event Player, Custom String("Confira o ataque. Infinita nativa OFF | Municao infinita Kinesis ON."));
 End;
 Small Message(Event Player, Custom String("Clique: {0} tiros validos; minimo 12.", Event Player.XK33[0]));
 Else;
@@ -5502,7 +5500,7 @@ Event Player.KinesisPoolSust = Event Player.XK116;
 Event Player.XK109 = Event Player.XK70;
 End;
 If(Global.XK0[19] == True);
-Log To Inspector(Custom String("K82C | {0} | {1} | {2}", Custom String("Acc:{0}% {1} {2}", Round To Integer(100 * Event Player.XK14, To Nearest), Event Player.KinesisSmooth[7], Event Player.KinesisSmooth[17]), Custom String("Rec S:{0} L:{1} w:{2}", Event Player.KinesisTelemetry[12], Event Player.KinesisTelemetry[13], Event Player.XK110[1]), Custom String("V:{0}% I:{1}% F:{2}", Round To Integer(Min(100, 74 + 26 * Event Player.XK4[1] / 0.45), To Nearest), Round To Integer(Event Player.XK4[2] * 100, To Nearest), Event Player.XK117[2])));
+Log To Inspector(Custom String("K82D | {0} | {1} | {2}", Custom String("Acc:{0}% {1} {2}", Round To Integer(100 * Event Player.XK14, To Nearest), Event Player.KinesisSmooth[7], Event Player.KinesisSmooth[17]), Custom String("Rec S:{0} L:{1} w:{2}", Event Player.KinesisTelemetry[12], Event Player.KinesisTelemetry[13], Event Player.XK110[1]), Custom String("V:{0}% I:{1}% F:{2}", Round To Integer(Min(100, 74 + 26 * Event Player.XK4[1] / 0.45), To Nearest), Round To Integer(Event Player.XK4[2] * 100, To Nearest), Event Player.XK117[2])));
 End;
 }
 }
@@ -5770,8 +5768,13 @@ RefillClip;
 }
 actions
 {
-If(Is Reloading(Event Player) == False && Ammo(Event Player, 0) > 0 && Ammo(Event Player, 0) < Max Ammo(Event Player, 0));
+If(Global.XK0[26] && Is Reloading(Event Player) == False && (Event Player.XK38 != Hero(Cassidy) || Is Firing Secondary(Event Player) == False));
+If(Ammo(Event Player, 0) > 0 && Ammo(Event Player, 0) < Max Ammo(Event Player, 0));
 Set Ammo(Event Player, 0, Max Ammo(Event Player, 0));
+End;
+If(Ammo(Event Player, 1) > 0 && Ammo(Event Player, 1) < Max Ammo(Event Player, 1));
+Set Ammo(Event Player, 1, Max Ammo(Event Player, 1));
+End;
 End;
 }
 }
